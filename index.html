@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <style>
 /* Para editar: data e local nas constantes DATA e LOCAL, palestrantes e títulos no array PROG (script no fim).
-   Imagens: Roman (NASA/STScI) e UFMG 11 (DECaPS via CDS hips2fits), carregadas dos servidores oficiais. */
+   Imagens: Roman (NASA/STScI) e UFMG 11 (DECaPS via CDS hips2fits), carregadas dos servidores oficiais. Planck (ESA) também carregada do servidor oficial. Bolha Local e simulação do G. Guerrero na pasta img/. */
 :root{color-scheme:dark;--bg:#06070f;--ink:#e9ecf6;--mut:#9aa1b6;--field:#0b0f24;--acc:#8f9cff;--tint:#11152b;--amb:#f2a516;--atint:#2a2010;--line:#22273f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -25,7 +25,7 @@ a{color:inherit}
 <body>
 
 <style>
-.hero{background:#05060d url("https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/science/first-images/orion-nebula/Roman%20Orion%20Main%20Chasm.jpg?w=2366&h=1331&fit=clip") center 35%/cover no-repeat;color:#fff;padding-bottom:32px;position:relative;overflow:hidden;min-height:min(92vh,860px);display:flex;flex-direction:column}
+.hero{background:#05060d url("https://assets.science.nasa.gov/dynamicimage/assets/science/missions/rst/science/first-images/orion-nebula/Roman%20Orion%20Main%20Chasm.jpg?w=2366&h=1331&fit=clip") center 35%/cover no-repeat;color:#fff;padding-bottom:clamp(36px,5vw,64px);position:relative;overflow:hidden;min-height:min(92vh,860px);display:flex;flex-direction:column}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,13,.55) 0%,rgba(5,6,13,.35) 35%,rgba(5,6,13,.82) 78%,#06070f 100%);pointer-events:none}
 .hero>.wrap{z-index:1;width:100%;flex:1;display:flex;flex-direction:column}
 .hero .head{margin-top:auto}
@@ -57,20 +57,20 @@ a{color:inherit}
   <div class="head">
    <h1>I Workshop de Astrofísica<span>do Departamento de Física da UFMG</span></h1>
    <p class="when">17 de fevereiro de 2027</p>
-   <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSddJq92SwOPydjblK7SViQ89A6leByn5dP7oeNJ3VGR-ek-TQ/viewform" target="_blank" rel="noopener">Inscreva-se</a>
   </div>
-  <p class="credit">Imagem: Nebulosa de Órion, Telescópio Espacial Nancy Grace Roman. NASA, STScI, Caltech/IPAC.</p>
  </div>
 </header>
 
 <style>
-.about{padding-bottom:0}
+.about{padding-bottom:clamp(8px,1.5vw,16px)}
+.about .btn{margin-top:clamp(22px,2.6vw,30px)}
 .about p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:62ch}
 .about p+p{margin-top:14px}
 </style>
 <section class="band about" id="sobre">
  <div class="wrap">
   <p>Um dia para conhecer as pesquisas em astrofísica feitas no Departamento de Física em 2026, apresentadas pelos próprios estudantes de iniciação científica e de pós-graduação. Talks curtos, muitas perguntas, um bom cafezinho e tempo de sobra para conversar.</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSddJq92SwOPydjblK7SViQ89A6leByn5dP7oeNJ3VGR-ek-TQ/viewform" target="_blank" rel="noopener">Inscreva-se</a>
  </div>
 </section>
 
@@ -107,6 +107,13 @@ a{color:inherit}
 .gal figcaption{position:absolute;left:0;bottom:0;padding:28px 18px 14px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .gal span{display:block;font-size:13px;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .gal b{display:block;font-size:clamp(16px,1.6vw,20px);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.gal figure.sci{background:transparent;border-radius:0;overflow:visible;grid-column:1/-1;margin-top:20px}
+.gal figure.sci img{aspect-ratio:auto;height:auto;object-fit:contain;border-radius:12px}
+.gal figure.sci figcaption{position:static;background:none;padding:10px 2px 0}
+.gal figure.sci b,.gal figure.sci span{text-shadow:none}
+.gal figure.sci span{color:var(--mut);opacity:1}
+.gal figure.sky img{aspect-ratio:2/1;object-fit:cover;border-radius:0;clip-path:ellipse(49.6% 49.4% at 50% 50%)}
+.gal figure.sim{max-width:616px;justify-self:center}
 .roman .credit{padding-inline:max(3vw,4px)}
 @media(max-width:700px){.gal{grid-template-columns:1fr}}
 </style>
@@ -114,9 +121,11 @@ a{color:inherit}
  <div class="wrap">
   <div class="gal">
    <figure><img src="https://stsci-opo.org/STScI-01M84ZE5YMYEKJVVY3NT0EGFMB.jpg" alt="Milhões de estrelas no centro da Grande Nuvem de Magalhães" loading="lazy"><figcaption><b>Grande Nuvem de Magalhães</b><span>Telescópio Espacial Nancy Grace Roman. NASA, STScI, Caltech/IPAC</span></figcaption></figure>
-   <figure><img src="https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&amp;width=2400&amp;height=1350&amp;fov=0.5&amp;projection=TAN&amp;ra=243.4843&amp;dec=-52.963&amp;format=jpg" alt="Campo estelar denso com uma nuvem escura de poeira, na direção do aglomerado aberto UFMG 11" loading="lazy"><figcaption><b>Aglomerado aberto UFMG 11</b><span>Identificado na UFMG. Imagem DECaPS DR2 (via CDS hips2fits)</span></figcaption></figure>
+   <figure><img src="https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&amp;width=2400&amp;height=1350&amp;fov=0.5&amp;projection=TAN&amp;ra=243.4843&amp;dec=-52.963&amp;format=jpg" alt="Campo estelar denso com uma nuvem escura de poeira, na direção do aglomerado aberto UFMG 11" loading="lazy"><figcaption><b>Aglomerado aberto UFMG 11</b><span>Identificado na UFMG. Imagem DECaPS DR2.</span></figcaption></figure>
+   <figure class="sci sky"><img src="https://media.esa.int/legacy/web/images/esa_multimedia/images/2015/02/polarised_emission_from_milky_way_dust/15238556-1-eng-GB/Polarised_emission_from_Milky_Way_dust.jpg" alt="Mapa do céu inteiro mostrando a direção do campo magnético da Via Láctea, traçada pela emissão polarizada da poeira" loading="lazy" width="2048" height="1024"><figcaption><b>Campo magnético da Via Láctea</b><span>Emissão polarizada da poeira medida pelo satélite Planck. Créditos: ESA, Planck</span></figcaption></figure>
+   <figure class="sci"><img src="img/bolha-local.webp" alt="Duas vistas 3D da Bolha Local com nuvens moleculares vizinhas, a Onda de Radcliffe, a Chaminé e a nebulosa de Gum" loading="lazy" width="1600" height="626"><figcaption><b>A Bolha Local e sua vizinhança em 3D</b><span>Créditos: Wagner Corradi, a partir de dados de O'Neill et al. (2024) e Edenhofer et al. (2023)</span></figcaption></figure>
+   <figure class="sci sim"><img src="img/guerrero-simulacao.webp" alt="Simulação de linhas de campo magnético coloridas pela componente azimutal do campo no interior de uma estrela" loading="lazy" width="616" height="488"><figcaption><b>Evolução das linhas de campo magnético na zona radiativa</b><span>Simulação: G. Guerrero (2019)</span></figcaption></figure>
   </div>
-  <p class="credit" style="color:var(--mut)">Processamento da imagem do Roman: A. Pagan, J. DePasquale (STScI), R. Hurt (Caltech/IPAC), D. Fadda (STScI), M. Rizzo (NASA Goddard).</p>
  </div>
 </section>
 
@@ -166,12 +175,12 @@ const PROG = [
  ["09:40","09:55","t","","",""],
  ["09:55","10:10","t","","",""],
  ["10:10","10:25","t","","",""],
- ["10:25","10:45","b","Coffee break"],
- ["10:45","11:00","t","","",""],
+ ["10:25","11:00","b","Coffee break"],
  ["11:00","11:15","t","","",""],
  ["11:15","11:30","t","","",""],
  ["11:30","11:45","t","","",""],
- ["11:45","14:00","b","Almoço"],
+ ["11:45","12:00","t","","",""],
+ ["12:00","14:00","b","Almoço"],
  ["14:00","14:15","t","","",""],
  ["14:15","14:30","t","","",""],
  ["14:30","14:45","t","","",""],
