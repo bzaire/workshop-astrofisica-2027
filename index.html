@@ -41,8 +41,8 @@ a{color:inherit}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 20px}
 .top a{text-decoration:none;opacity:.9}
 .top a:hover,.top a:focus-visible{opacity:1;text-decoration:underline}
-.head h1{max-width:18ch}
-.head h1{font-size:clamp(40px,6vw,76px)}
+.head h1{font-size:clamp(38px,6vw,76px)}
+.head h1 span{display:block;font-size:.45em;font-weight:400;letter-spacing:0;line-height:1.2;margin-top:.3em;opacity:.92}
 .when{margin:14px 0 0;font-size:clamp(18px,2vw,22px);font-weight:600;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 </style>
 <header class="hero band">
@@ -52,12 +52,24 @@ a{color:inherit}
    <nav><a href="#programa">Programa</a><a href="#contato">Local</a></nav>
   </div>
   <div class="head">
-   <h1>I Workshop de Astrofísica do Departamento de Física da UFMG</h1>
+   <h1>I Workshop de Astrofísica<span>do Departamento de Física da UFMG</span></h1>
    <p class="when">17 de fevereiro de 2027</p>
   </div>
   <p class="credit">Imagem: Nebulosa de Carina, Telescópio Espacial Nancy Grace Roman. NASA, STScI, Caltech/IPAC.</p>
  </div>
 </header>
+
+<style>
+.about{padding-bottom:0}
+.about p{margin:0;font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:62ch}
+.about p+p{margin-top:14px}
+</style>
+<section class="band about" id="sobre">
+ <div class="wrap">
+  <p>O I Workshop de Astrofísica reúne, em um único dia, os resultados das pesquisas em astrofísica desenvolvidas no departamento ao longo de 2026. As apresentações serão feitas por estudantes de iniciação científica e de pós-graduação, em talks curtos seguidos de perguntas.</p>
+  <p>A proposta é aproximar quem trabalha em temas diferentes, fortalecer a integração do grupo e permitir que todos conheçam o que vem sendo feito em astrofísica no Departamento de Física.</p>
+ </div>
+</section>
 
 <style>
 .intro{margin-bottom:20px}
