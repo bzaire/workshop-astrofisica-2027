@@ -94,13 +94,17 @@ a{color:inherit}
 </section>
 
 <style>
-.roman{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);border-top:1px solid var(--line)}
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.gal figure{margin:0;background:var(--tint);border-radius:12px;overflow:hidden}
+.roman{padding:clamp(28px,4vw,56px) max(2vw,12px);border-top:1px solid var(--line)}
+.roman .wrap{max-width:1600px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:var(--tint)}
+.gal figure:first-child{grid-column:1/-1}
 .gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.gal figcaption{padding:12px 14px}
-.gal b{display:block}
-@media(max-width:760px){.gal{grid-template-columns:1fr}}
+.gal figure:first-child img{aspect-ratio:21/9}
+.gal figcaption{position:absolute;left:0;bottom:0;padding:28px 18px 14px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.gal b{display:block;font-size:clamp(16px,1.6vw,20px);text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.roman .credit{padding-inline:max(3vw,4px)}
+@media(max-width:700px){.gal{grid-template-columns:1fr}.gal figure:first-child img{aspect-ratio:16/10}}
 </style>
 <section class="roman" aria-label="Primeiras imagens do Roman">
  <div class="wrap">
